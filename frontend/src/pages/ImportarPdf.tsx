@@ -113,9 +113,9 @@ export function ImportarPdf() {
             className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4"
           >
             <p className="text-slate-400 text-sm">
-              Envie o PDF da sua ficha de treino. O sistema vai extrair os dias, exercícios,
-              séries, repetições e peso planejado automaticamente. Você poderá revisar e corrigir
-              tudo antes de salvar.
+              Envie o PDF do <strong>Protocolo Heavy Duty &amp; Delavier — 5 Dias</strong>. Outros
+              PDFs não são aceitos. O sistema extrai os dias, exercícios, séries e repetições, e
+              você revisa e corrige tudo antes de salvar.
             </p>
             <input
               type="file"

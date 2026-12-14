@@ -23,7 +23,7 @@ frontend já buildado.
 ```
 cd backend
 npm install
-copy .env.example .env   # preencha DATABASE_URL/DIRECT_URL (Supabase), JWT_SECRET e ANTHROPIC_API_KEY
+copy .env.example .env   # preencha DATABASE_URL/DIRECT_URL (Supabase), JWT_SECRET
 npm run dev
 ```
 Sobe em `http://localhost:3333`. As tabelas já existem no Supabase (schema
@@ -51,10 +51,10 @@ Sobe em `http://localhost:5173` (proxy `/api` -> backend na 3333).
   - Operações restritas ao dono do treino (ownership check no backend).
 - [x] Passo 4: importação de PDF
   - Tela `/treinos/importar-pdf`: upload de PDF, extração de texto via
-    `pdf-parse`, interpretação estruturada via API da Anthropic (Claude,
-    saída estruturada com Zod) e tela de revisão/edição antes de salvar.
-  - **Requer `ANTHROPIC_API_KEY` configurada em `backend/.env`** — sem ela,
-    a extração retorna um erro amigável explicando o que falta configurar.
+    `pdf-parse`, interpretação por parser fixo e tela de revisão/edição antes
+    de salvar.
+  - **Aceita apenas o "Protocolo Heavy Duty & Delavier — 5 Dias"**; qualquer
+    outro PDF é recusado com erro 422. Não usa IA nem `ANTHROPIC_API_KEY`.
 - [x] Passo 5: registro de execução diária
   - Tela `/treino-do-dia`: seleciona dia da semana e data, mostra os
     exercícios planejados com uma linha por série (pré-preenchida com o
@@ -89,6 +89,4 @@ Sobe em `http://localhost:5173` (proxy `/api` -> backend na 3333).
   frontend buildado — ver [DEPLOY.md](./DEPLOY.md).
 
 ## Pendências conhecidas
-- A extração real de PDF via IA depende de `ANTHROPIC_API_KEY` configurada
-  em `backend/.env` (o usuário confirmou que já possui a chave).
 - Não há tela de edição de perfil (ex: trocar sexo após o cadastro).

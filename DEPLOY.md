@@ -43,7 +43,6 @@ porta `5432`) — só funciona se a plataforma de deploy tiver saída IPv6.
      | `DATABASE_URL` | a connection string montada no passo 0 |
      | `DIRECT_URL` | a mesma connection string do passo 0 |
      | `JWT_SECRET` | uma string aleatória longa e secreta (ex: gere com `openssl rand -hex 32`) |
-     | `ANTHROPIC_API_KEY` | sua chave da Anthropic (para a importação de PDF funcionar) |
      | `FRONTEND_URL` | a URL pública do próprio serviço (veja o passo 3 — pode voltar aqui depois de gerá-la) |
 
    - **Não** defina `PORT` — o Railway injeta essa variável automaticamente e o app já lê `process.env.PORT`.

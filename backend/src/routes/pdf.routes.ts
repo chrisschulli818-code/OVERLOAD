@@ -3,7 +3,7 @@ import multer from 'multer';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth';
 import { extrairTextoDoPdf } from '../services/pdfExtractor.service';
-import { ExtracaoFalhouError, extrairFichaDeTreino } from '../services/claudeParser.service';
+import { ExtracaoFalhouError, extrairFichaDeTreino } from '../services/fichaParser.service';
 import { salvarFichaDeTreino } from '../services/treino.service';
 import { DIAS_SEMANA, GRUPOS_MUSCULARES } from '../types/constants';
 
