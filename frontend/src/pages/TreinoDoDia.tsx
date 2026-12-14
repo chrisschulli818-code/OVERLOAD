@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import * as execucoesApi from '../api/execucoes';
+import { listarProgresso } from '../api/progresso';
+import { Descanso } from '../components/Descanso';
 import * as treinosApi from '../api/treinos';
 import { SerieRow } from '../components/SerieRow';
 import { DIAS_SEMANA } from '../types/treino';
@@ -15,6 +17,8 @@ export function TreinoDoDia() {
   const [dataSelecionada, setDataSelecionada] = useState(dataDeHojeIso());
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
+  const [recorde, setRecorde] = useState<string | null>(null);
+  const [descansoFim, setDescansoFim] = useState<number | null>(null);
 
   const carregar = useCallback(async () => {
     const [listaTreinos, listaRegistros] = await Promise.all([
@@ -47,7 +51,14 @@ export function TreinoDoDia() {
     dados: { repeticoesFeitas: number; pesoUsado: number },
   ) {
     setErro(null);
+    setRecorde(null);
     try {
+      // Recorde = maior carga já usada neste exercício em dias anteriores ao registrado.
+      const historico = await listarProgresso(exercicioId).catch(() => []);
+      const anterior = Math.max(
+        0,
+        ...historico.filter((p) => p.data.slice(0, 10) < dataSelecionada).map((p) => p.pesoMaximo),
+      );
       await execucoesApi.registrarSerie({
         exercicioId,
         serieNumero,
@@ -56,6 +67,10 @@ export function TreinoDoDia() {
         data: dataSelecionada,
       });
       await carregar();
+      if (anterior > 0 && dados.pesoUsado > anterior) {
+        setRecorde(`Novo recorde! ${dados.pesoUsado} kg (antes: ${anterior} kg)`);
+      }
+      setDescansoFim(Date.now() + 90_000);
     } catch {
       setErro('Erro ao registrar a série.');
     }
@@ -79,6 +94,11 @@ export function TreinoDoDia() {
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
+        {recorde && (
+          <p className="rounded-md border border-accent-500/40 bg-accent-500/10 px-3 py-2 text-sm font-semibold text-accent-300">
+            {recorde}
+          </p>
+        )}
 
         <div className="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-wrap gap-4 items-end">
           <div className="space-y-1">
@@ -168,6 +188,13 @@ export function TreinoDoDia() {
           </div>
         )}
       </div>
+      {descansoFim !== null && (
+        <Descanso
+          fim={descansoFim}
+          onAdicionar={(seg) => setDescansoFim((f) => (f ?? Date.now()) + seg * 1000)}
+          onFechar={() => setDescansoFim(null)}
+        />
+      )}
     </div>
   );
 }
