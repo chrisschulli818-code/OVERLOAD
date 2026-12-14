@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { obterSequencia } from '../api/execucoes';
 import { obterResumoSemana } from '../api/resumoSemana';
 import { listarTreinos } from '../api/treinos';
 import { useAuth } from '../context/AuthContext';
@@ -14,9 +15,11 @@ export function Home() {
   const { usuario } = useAuth();
   const [treinos, setTreinos] = useState<Treino[] | null>(null);
   const [resumo, setResumo] = useState<ResumoSemana | null>(null);
+  const [seq, setSeq] = useState<{ sequencia: number; treinouHoje: boolean } | null>(null);
 
   useEffect(() => {
     listarTreinos().then(setTreinos).catch(() => setTreinos([]));
+    obterSequencia().then(setSeq).catch(() => setSeq(null));
     obterResumoSemana().then(setResumo).catch(() => setResumo(null));
   }, []);
 
@@ -29,6 +32,24 @@ export function Home() {
         <h1 className="text-2xl font-bold">Olá, {usuario?.nome}</h1>
         <p className="text-sm text-slate-400">Resumo do seu treino.</p>
       </header>
+
+      {seq && (
+        <section className={`${cartao} flex items-center gap-4`}>
+          <p className="text-4xl font-bold tabular-nums">{seq.sequencia}</p>
+          <div>
+            <h2 className="font-semibold">
+              {seq.sequencia === 1 ? 'dia seguido' : 'dias seguidos'}
+            </h2>
+            <p className="text-sm text-slate-400">
+              {seq.treinouHoje
+                ? 'Treino de hoje registrado.'
+                : seq.sequencia > 0
+                  ? 'Treine hoje para manter a sequência.'
+                  : 'Registre uma série para começar sua sequência.'}
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className={`${cartao} space-y-3`}>
         <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-400">Treino de hoje</h2>

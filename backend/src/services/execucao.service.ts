@@ -73,3 +73,27 @@ export async function excluirExecucao(id: string, usuarioId: string) {
   }
   await prisma.registroExecucao.delete({ where: { id } });
 }
+
+const chaveDia = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+
+// Dias seguidos com alguma série registrada. Hoje ainda sem treino não zera a sequência:
+// ela continua contando a partir de ontem.
+export async function calcularSequencia(usuarioId: string) {
+  const registros = await prisma.registroExecucao.findMany({
+    where: { exercicio: { treino: { usuarioId } } },
+    select: { data: true },
+    distinct: ['data'],
+  });
+  const dias = new Set(registros.map((r) => chaveDia(inicioDoDia(r.data))));
+
+  const cursor = inicioDoDia(new Date());
+  const treinouHoje = dias.has(chaveDia(cursor));
+  if (!treinouHoje) cursor.setDate(cursor.getDate() - 1);
+
+  let sequencia = 0;
+  while (dias.has(chaveDia(cursor))) {
+    sequencia++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return { sequencia, treinouHoje };
+}

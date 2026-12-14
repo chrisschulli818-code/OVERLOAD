@@ -18,3 +18,9 @@ export function registrarSerie(dados: {
 export function excluirExecucao(id: string) {
   return api.delete(`/execucoes/${id}`);
 }
+
+export function obterSequencia() {
+  return api
+    .get<{ sequencia: number; treinouHoje: boolean }>('/execucoes/sequencia')
+    .then((r) => r.data);
+}

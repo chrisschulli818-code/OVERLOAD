@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth';
 import {
+  calcularSequencia,
   excluirExecucao,
   listarExecucoesDoDia,
   NaoEncontradoError,
@@ -20,6 +21,10 @@ execucoesRouter.get('/', async (req, res) => {
   }
   const registros = await listarExecucoesDoDia(req.user!.id, data);
   res.json(registros);
+});
+
+execucoesRouter.get('/sequencia', async (req, res) => {
+  res.json(await calcularSequencia(req.user!.id));
 });
 
 const registrarSchema = z.object({
