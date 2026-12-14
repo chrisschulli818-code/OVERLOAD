@@ -14,7 +14,7 @@ export function RotaProtegida({
 
   if (carregando) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center">
         Carregando...
       </div>
     );

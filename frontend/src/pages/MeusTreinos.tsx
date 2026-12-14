@@ -53,19 +53,16 @@ export function MeusTreinos() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Meus Treinos</h1>
           <div className="flex items-center gap-4">
             <Link
               to="/treinos/importar-pdf"
-              className="text-sm text-emerald-400 hover:text-emerald-300"
+              className="text-sm text-accent-400 hover:text-accent-300"
             >
               Importar de PDF
-            </Link>
-            <Link to="/" className="text-sm text-slate-400 hover:text-slate-100">
-              ← Voltar
             </Link>
           </div>
         </header>
@@ -81,7 +78,7 @@ export function MeusTreinos() {
             <select
               value={novoDia}
               onChange={(e) => setNovoDia(e.target.value as DiaSemana)}
-              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
             >
               {DIAS_SEMANA.map((d) => (
                 <option key={d} value={d}>
@@ -97,13 +94,13 @@ export function MeusTreinos() {
               value={novoNome}
               onChange={(e) => setNovoNome(e.target.value)}
               placeholder="Ex: Treino A - Peito e Tríceps"
-              className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+              className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
             />
           </div>
           <button
             type="submit"
             disabled={criando}
-            className="rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
+            className="rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
           >
             {criando ? 'Criando...' : 'Novo treino'}
           </button>

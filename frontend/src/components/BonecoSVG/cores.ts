@@ -1,5 +1,5 @@
-const NEUTRO: [number, number, number] = [51, 65, 85]; // slate-700
-const DESTAQUE: [number, number, number] = [52, 211, 153]; // emerald-400
+const NEUTRO: [number, number, number] = [63, 63, 70]; // slate-700
+const DESTAQUE: [number, number, number] = [228, 228, 231]; // accent-400
 
 function misturar(a: [number, number, number], b: [number, number, number], t: number) {
   const r = Math.round(a[0] + (b[0] - a[0]) * t);

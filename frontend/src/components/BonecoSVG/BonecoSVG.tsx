@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { corPorIntensidade } from './cores';
 import { GRUPO_MUSCULAR_LABEL, type GrupoMuscular } from '../../types/treino';
 
-const COR_TRACO = '#0f172a'; // slate-900, contorno
-const COR_NEUTRA = '#334155'; // slate-700, partes não rastreadas (cabeça, mãos, pés, canelas)
+const COR_TRACO = '#18181b'; // slate-900, contorno
+const COR_NEUTRA = '#3f3f46'; // slate-700, partes não rastreadas (cabeça, mãos, pés, canelas)
 
 interface BonecoSVGProps {
   sexo: 'MASCULINO' | 'FEMININO';

@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import type { CodigoAcesso, UsuarioAdmin } from '../types/admin';
 
 export function AdminDashboard() {
-  const { usuario, logout } = useAuth();
+  const { usuario } = useAuth();
   const [codigos, setCodigos] = useState<CodigoAcesso[]>([]);
   const [usuarios, setUsuarios] = useState<UsuarioAdmin[]>([]);
   const [limiteUsos, setLimiteUsos] = useState(1);
@@ -46,19 +46,13 @@ export function AdminDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-4xl mx-auto space-y-8">
         <header className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">Painel do Administrador</h1>
             <p className="text-slate-400 text-sm">Logado como {usuario?.nome}</p>
           </div>
-          <button
-            onClick={() => logout()}
-            className="text-sm text-slate-400 hover:text-slate-100 border border-slate-700 rounded-md px-3 py-1.5"
-          >
-            Sair
-          </button>
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
@@ -73,7 +67,7 @@ export function AdminDashboard() {
                 min={1}
                 value={limiteUsos}
                 onChange={(e) => setLimiteUsos(Number(e.target.value))}
-                className="w-28 rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+                className="w-28 rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
               />
             </div>
             <div className="space-y-1">
@@ -85,13 +79,13 @@ export function AdminDashboard() {
                 onChange={(e) =>
                   setValidoAteDias(e.target.value === '' ? '' : Number(e.target.value))
                 }
-                className="w-40 rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+                className="w-40 rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
               />
             </div>
             <button
               type="submit"
               disabled={gerando}
-              className="rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
+              className="rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
             >
               {gerando ? 'Gerando...' : 'Gerar código'}
             </button>

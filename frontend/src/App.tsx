@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { Layout } from './components/Layout';
 import { RotaProtegida } from './components/RotaProtegida';
 import { AuthProvider } from './context/AuthContext';
 import { AdminDashboard } from './pages/AdminDashboard';
@@ -19,61 +20,27 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
           <Route
-            path="/"
             element={
               <RotaProtegida>
-                <Home />
+                <Layout />
               </RotaProtegida>
             }
-          />
-          <Route
-            path="/treinos"
-            element={
-              <RotaProtegida>
-                <MeusTreinos />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/treinos/importar-pdf"
-            element={
-              <RotaProtegida>
-                <ImportarPdf />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/treino-do-dia"
-            element={
-              <RotaProtegida>
-                <TreinoDoDia />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/progresso"
-            element={
-              <RotaProtegida>
-                <Progresso />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/resumo-semana"
-            element={
-              <RotaProtegida>
-                <ResumoSemana />
-              </RotaProtegida>
-            }
-          />
-          <Route
-            path="/admin"
-            element={
-              <RotaProtegida papelExigido="ADMIN">
-                <AdminDashboard />
-              </RotaProtegida>
-            }
-          />
+          >
+            <Route path="/" element={<Home />} />
+            <Route path="/treinos" element={<MeusTreinos />} />
+            <Route path="/treinos/importar-pdf" element={<ImportarPdf />} />
+            <Route path="/treino-do-dia" element={<TreinoDoDia />} />
+            <Route path="/progresso" element={<Progresso />} />
+            <Route path="/resumo-semana" element={<ResumoSemana />} />
+            <Route
+              path="/admin"
+              element={
+                <RotaProtegida papelExigido="ADMIN">
+                  <AdminDashboard />
+                </RotaProtegida>
+              }
+            />
+          </Route>
         </Routes>
       </AuthProvider>
     </BrowserRouter>

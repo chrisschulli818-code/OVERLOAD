@@ -72,13 +72,10 @@ export function TreinoDoDia() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Treino do Dia</h1>
-          <Link to="/" className="text-sm text-slate-400 hover:text-slate-100">
-            ← Voltar
-          </Link>
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
@@ -89,7 +86,7 @@ export function TreinoDoDia() {
             <select
               value={diaSelecionado}
               onChange={(e) => setDiaSelecionado(e.target.value as DiaSemana)}
-              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
             >
               {DIAS_SEMANA.map((d) => (
                 <option key={d} value={d}>
@@ -104,7 +101,7 @@ export function TreinoDoDia() {
               type="date"
               value={dataSelecionada}
               onChange={(e) => setDataSelecionada(e.target.value)}
-              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+              className="rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
             />
           </div>
         </div>
@@ -114,7 +111,7 @@ export function TreinoDoDia() {
         ) : treinosDoDia.length === 0 ? (
           <p className="text-slate-500">
             Nenhum treino cadastrado para {diaSelecionado}.{' '}
-            <Link to="/treinos" className="text-emerald-400 hover:underline">
+            <Link to="/treinos" className="text-accent-400 hover:underline">
               Cadastrar treino
             </Link>
           </p>

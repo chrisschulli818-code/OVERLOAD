@@ -43,7 +43,7 @@ export function ExercicioLinha({
         <div>
           <span className="font-medium">{exercicio.nome}</span>
           {exercicio.grupoMuscular && (
-            <span className="ml-2 text-xs text-emerald-400">
+            <span className="ml-2 text-xs text-accent-400">
               {GRUPO_MUSCULAR_LABEL[exercicio.grupoMuscular]}
             </span>
           )}
@@ -73,13 +73,13 @@ export function ExercicioLinha({
         value={nome}
         onChange={(e) => setNome(e.target.value)}
         placeholder="Nome do exercício"
-        className="w-full rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-emerald-500"
+        className="w-full rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-accent-500"
       />
       <div className="flex flex-wrap gap-2">
         <select
           value={grupoMuscular}
           onChange={(e) => setGrupoMuscular(e.target.value as GrupoMuscular)}
-          className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-emerald-500"
+          className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-accent-500"
         >
           <option value="">Grupo muscular</option>
           {GRUPOS_MUSCULARES.map((g) => (
@@ -94,7 +94,7 @@ export function ExercicioLinha({
           value={series}
           onChange={(e) => setSeries(e.target.value === '' ? '' : Number(e.target.value))}
           placeholder="Séries"
-          className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-emerald-500"
+          className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-accent-500"
         />
         <input
           type="number"
@@ -102,7 +102,7 @@ export function ExercicioLinha({
           value={repeticoes}
           onChange={(e) => setRepeticoes(e.target.value === '' ? '' : Number(e.target.value))}
           placeholder="Reps"
-          className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-emerald-500"
+          className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-accent-500"
         />
         <input
           type="number"
@@ -111,14 +111,14 @@ export function ExercicioLinha({
           value={peso}
           onChange={(e) => setPeso(e.target.value === '' ? '' : Number(e.target.value))}
           placeholder="Peso (kg)"
-          className="w-24 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-emerald-500"
+          className="w-24 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 outline-none focus:border-accent-500"
         />
       </div>
       <div className="flex gap-2">
         <button
           onClick={salvar}
           disabled={salvando}
-          className="rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-3 py-1.5 text-xs"
+          className="rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold px-3 py-1.5 text-xs"
         >
           {salvando ? 'Salvando...' : 'Salvar'}
         </button>

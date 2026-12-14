@@ -1,6 +1,6 @@
 import { AxiosError } from 'axios';
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { extrairFichaDePdf, salvarFicha } from '../api/pdf';
 import { DIAS_SEMANA, GRUPOS_MUSCULARES, GRUPO_MUSCULAR_LABEL } from '../types/treino';
 import type { DiaSemana, GrupoMuscular } from '../types/treino';
@@ -99,13 +99,10 @@ export function ImportarPdf() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Importar Treino via PDF</h1>
-          <Link to="/treinos" className="text-sm text-slate-400 hover:text-slate-100">
-            ← Voltar
-          </Link>
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
@@ -129,7 +126,7 @@ export function ImportarPdf() {
             <button
               type="submit"
               disabled={!arquivo || extraindo}
-              className="rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
+              className="rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
             >
               {extraindo ? 'Extraindo...' : 'Extrair treino do PDF'}
             </button>
@@ -138,7 +135,7 @@ export function ImportarPdf() {
 
         {ficha && (
           <div className="space-y-4">
-            <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-4 text-sm text-emerald-300">
+            <div className="bg-accent-500/10 border border-accent-500/30 rounded-lg p-4 text-sm text-accent-300">
               Revise os dados extraídos antes de salvar. A extração pode conter erros — corrija o
               que for necessário.
             </div>
@@ -155,7 +152,7 @@ export function ImportarPdf() {
                       onChange={(e) =>
                         atualizarDia(diaIndex, { dia_semana: e.target.value as DiaSemana })
                       }
-                      className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                      className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                     >
                       {DIAS_SEMANA.map((d) => (
                         <option key={d} value={d}>
@@ -166,7 +163,7 @@ export function ImportarPdf() {
                     <input
                       value={dia.nome_treino}
                       onChange={(e) => atualizarDia(diaIndex, { nome_treino: e.target.value })}
-                      className="flex-1 min-w-[180px] rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                      className="flex-1 min-w-[180px] rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                     />
                   </div>
                   <button
@@ -189,7 +186,7 @@ export function ImportarPdf() {
                           atualizarExercicio(diaIndex, exIndex, { nome: e.target.value })
                         }
                         placeholder="Nome do exercício"
-                        className="flex-1 min-w-[140px] rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                        className="flex-1 min-w-[140px] rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                       />
                       <select
                         value={ex.grupo_muscular ?? ''}
@@ -198,7 +195,7 @@ export function ImportarPdf() {
                             grupo_muscular: e.target.value === '' ? null : (e.target.value as GrupoMuscular),
                           })
                         }
-                        className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                        className="rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                       >
                         <option value="">Grupo muscular</option>
                         {GRUPOS_MUSCULARES.map((g) => (
@@ -217,7 +214,7 @@ export function ImportarPdf() {
                           })
                         }
                         placeholder="Séries"
-                        className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                        className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                       />
                       <input
                         type="number"
@@ -229,7 +226,7 @@ export function ImportarPdf() {
                           })
                         }
                         placeholder="Reps"
-                        className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                        className="w-20 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                       />
                       <input
                         type="number"
@@ -242,7 +239,7 @@ export function ImportarPdf() {
                           })
                         }
                         placeholder="Peso (kg)"
-                        className="w-24 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-emerald-500"
+                        className="w-24 rounded-md bg-slate-800 border border-slate-700 px-2 py-1.5 text-sm outline-none focus:border-accent-500"
                       />
                       <button
                         onClick={() => removerExercicio(diaIndex, exIndex)}
@@ -259,7 +256,7 @@ export function ImportarPdf() {
 
                 <button
                   onClick={() => adicionarExercicio(diaIndex)}
-                  className="text-sm text-emerald-400 hover:text-emerald-300"
+                  className="text-sm text-accent-400 hover:text-accent-300"
                 >
                   + Adicionar exercício
                 </button>
@@ -274,7 +271,7 @@ export function ImportarPdf() {
               <button
                 onClick={handleSalvar}
                 disabled={salvando || ficha.dias.length === 0}
-                className="rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
+                className="rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold px-4 py-2 transition"
               >
                 {salvando ? 'Salvando...' : 'Salvar treinos'}
               </button>

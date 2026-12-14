@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { obterResumoSemana } from '../api/resumoSemana';
 import { BonecoSVG } from '../components/BonecoSVG/BonecoSVG';
 import { useAuth } from '../context/AuthContext';
@@ -27,13 +26,10 @@ export function ResumoSemana() {
   const maxVolume = Math.max(1, ...Object.values(volumePorGrupo));
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Resumo da Semana</h1>
-          <Link to="/" className="text-sm text-slate-400 hover:text-slate-100">
-            ← Voltar
-          </Link>
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}

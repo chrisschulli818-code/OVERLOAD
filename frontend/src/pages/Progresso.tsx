@@ -19,7 +19,7 @@ const PERIODOS = [
   { label: 'Tudo', dias: null },
 ] as const;
 
-const COR_LINHA = '#34d399'; // emerald-400 — cor de destaque já usada em todo o app
+const COR_LINHA = '#34d399'; // accent-400 — cor de destaque já usada em todo o app
 const COR_GRADE = '#1e293b'; // slate-800 — hairline recessiva sobre o fundo escuro
 const COR_EIXO = '#64748b'; // slate-500 — texto muted
 
@@ -99,13 +99,10 @@ export function Progresso() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 px-4 py-8">
+    <div>
       <div className="max-w-3xl mx-auto space-y-6">
         <header className="flex items-center justify-between">
           <h1 className="text-2xl font-bold">Progressão por Exercício</h1>
-          <Link to="/" className="text-sm text-slate-400 hover:text-slate-100">
-            ← Voltar
-          </Link>
         </header>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
@@ -118,7 +115,7 @@ export function Progresso() {
             ) : exercicios.length === 0 ? (
               <p className="text-slate-500 text-sm">
                 Nenhum exercício cadastrado.{' '}
-                <Link to="/treinos" className="text-emerald-400 hover:underline">
+                <Link to="/treinos" className="text-accent-400 hover:underline">
                   Cadastrar treino
                 </Link>
               </p>
@@ -126,7 +123,7 @@ export function Progresso() {
               <select
                 value={exercicioId}
                 onChange={(e) => setExercicioId(e.target.value)}
-                className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+                className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
               >
                 {exercicios.map((ex) => (
                   <option key={ex.id} value={ex.id}>
@@ -144,7 +141,7 @@ export function Progresso() {
                 onClick={() => setPeriodoDias(p.dias)}
                 className={`rounded-md px-3 py-2 text-sm transition ${
                   periodoDias === p.dias
-                    ? 'bg-emerald-500 text-slate-950 font-semibold'
+                    ? 'bg-accent-500 text-slate-950 font-semibold'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                 }`}
               >

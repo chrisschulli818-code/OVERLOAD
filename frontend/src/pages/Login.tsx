@@ -25,11 +25,12 @@ export function Login() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4">
+    <div className="min-h-screen flex items-center justify-center px-4">
       <form
         onSubmit={handleSubmit}
         className="w-full max-w-sm bg-slate-900 rounded-xl p-6 space-y-4 border border-slate-800"
       >
+        <p className="text-center text-sm font-bold tracking-widest text-slate-400">OVERLOAD</p>
         <h1 className="text-2xl font-bold">Entrar</h1>
 
         {erro && <p className="text-red-400 text-sm">{erro}</p>}
@@ -41,7 +42,7 @@ export function Login() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+            className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
           />
         </div>
 
@@ -52,21 +53,21 @@ export function Login() {
             required
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
-            className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-emerald-500"
+            className="w-full rounded-md bg-slate-800 border border-slate-700 px-3 py-2 outline-none focus:border-accent-500"
           />
         </div>
 
         <button
           type="submit"
           disabled={enviando}
-          className="w-full rounded-md bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-slate-950 font-semibold py-2 transition"
+          className="w-full rounded-md bg-accent-500 hover:bg-accent-400 disabled:opacity-50 text-slate-950 font-semibold py-2 transition"
         >
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
 
         <p className="text-sm text-slate-400 text-center">
           Não tem conta?{' '}
-          <Link to="/cadastro" className="text-emerald-400 hover:underline">
+          <Link to="/cadastro" className="text-accent-400 hover:underline">
             Cadastre-se
           </Link>
         </p>
